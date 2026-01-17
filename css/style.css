@@ -1,0 +1,198 @@
+/* ===============================
+   RESET E FUNDAMENTOS
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at top,
+      #2b1f2f 0%,
+      #1e1622 45%,
+      #140f18 100%
+    );
+  color: #f2edf3;
+  font-family: "Georgia", "Times New Roman", serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   ABERTURA (CAPA DO LIVRO)
+================================ */
+#abertura {
+  min-height: 100vh;
+  padding: 80px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#abertura h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  max-width: 900px;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  margin-bottom: 24px;
+}
+
+.subfrase {
+  font-size: 1.05rem;
+  opacity: 0.75;
+  max-width: 520px;
+}
+
+/* ===============================
+   BOTÃO — VIDRO EDITORIAL
+================================ */
+#entrar {
+  margin-top: 48px;
+  padding: 14px 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  color: #f2edf3;
+  font-family: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  backdrop-filter: blur(6px);
+  transition:
+    background 0.3s ease,
+    border 0.3s ease;
+}
+
+#entrar:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* ===============================
+   CONTEÚDO PRINCIPAL
+================================ */
+#jardim {
+  display: none;
+  padding: 120px 32px;
+}
+
+/* ===============================
+   ÁLBUM — PÁGINAS DE LIVRO
+================================ */
+.album {
+  max-width: 1100px;
+  margin: 0 auto 160px;
+}
+
+.album h2 {
+  font-size: 1.8rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  margin-bottom: 48px;
+}
+
+/* ===============================
+   GRADE DE IMAGENS
+================================ */
+.grade-fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 48px;
+}
+
+/* ===============================
+   IMAGEM — PAPEL + VIDRO SUTIL
+================================ */
+.foto {
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===============================
+   TEXTO POÉTICO
+================================ */
+.texto-poetico {
+  margin-top: 40px;
+  max-width: 520px;
+  font-size: 1.05rem;
+  opacity: 0.8;
+}
+
+/* ===============================
+   CAPÍTULOS — MARCADORES DE LIVRO
+================================ */
+.capitulos {
+  position: relative;
+  height: 80vh;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.capitulo {
+  position: absolute;
+  padding: 18px 28px;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+
+  transition:
+    background 0.3s ease,
+    border 0.3s ease;
+}
+
+.capitulo:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* POSICIONAMENTO POÉTICO */
+.c1 { top: 15%; left: 12%; }
+.c2 { top: 35%; right: 18%; }
+.c3 { bottom: 32%; left: 18%; }
+.c4 { bottom: 18%; right: 22%; }
+
+/* ===============================
+   RESPONSIVO
+================================ */
+@media (max-width: 768px) {
+  #jardim {
+    padding: 80px 24px;
+  }
+
+  .capitulos {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .capitulo {
+    position: static;
+    width: fit-content;
+  }
+}

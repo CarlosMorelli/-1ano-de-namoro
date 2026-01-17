@@ -1,0 +1,37 @@
+/* ===============================
+   CAMADA ATMOSFÉRICA
+================================ */
+.atmosfera {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* FLORES E CORAÇÕES (QUASE INVISÍVEIS) */
+.atmosfera span {
+  position: absolute;
+  font-size: 1.4rem;
+  opacity: 0.08;
+  animation: flutuar linear infinite;
+}
+
+/* ANIMAÇÃO MUITO LENTA */
+@keyframes flutuar {
+  from {
+    transform: translateY(120vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-140vh) rotate(360deg);
+  }
+}
+
+/* VARIAÇÕES */
+.atmosfera span:nth-child(odd) {
+  animation-duration: 40s;
+}
+
+.atmosfera span:nth-child(even) {
+  animation-duration: 28s;
+}
